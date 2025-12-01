@@ -1,0 +1,21 @@
+query Budgets {
+  budgets {
+    items {
+      id
+      name
+      activityBudgets {
+        activity {
+          id
+          name
+        }
+        peopleBudgets {
+          person {
+            id
+            email
+          }
+        }
+      }
+    }
+  }
+}
+

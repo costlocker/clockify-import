@@ -1,0 +1,39 @@
+overwrite: true
+schema:
+  - ${COSTLOCKER_API_URL:-https://api.costlocker.com/graphql}:
+      headers:
+        Authorization: ${COSTLOCKER_AUTH_HEADER}
+documents: 'src/graphql/**/*.graphql'
+generates:
+  src/graphql/generated/types.ts:
+    plugins:
+      - typescript
+    config:
+      skipTypename: false
+      enumsAsTypes: true
+      scalars:
+        DateTime: string
+        Date: string
+        JSON: any
+  src/graphql/:
+    preset: near-operation-file
+    presetConfig:
+      extension: .gql.ts
+      baseTypesPath: generated/types.ts
+    plugins:
+      - typescript-operations
+      - typed-document-node
+    config:
+      skipTypename: false
+      enumsAsTypes: true
+      scalars:
+        DateTime: string
+        Date: string
+        JSON: any
+      documentMode: documentNode
+  src/graphql/generated/introspection.json:
+    plugins:
+      - introspection
+    config:
+      minify: true
+

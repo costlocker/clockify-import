@@ -1,0 +1,10 @@
+query People {
+  people {
+    items {
+      id
+      email
+      name
+    }
+  }
+}
+

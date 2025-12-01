@@ -1,0 +1,6 @@
+mutation CreateTimeEntry($input: [CreateTimeEntryInput!]!) {
+  createTimeEntry(input: $input) {
+    uuid
+  }
+}
+
